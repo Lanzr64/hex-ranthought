@@ -1,0 +1,12 @@
+{
+  "name": "hexcasting.spell.hex_ranthought:projectile_cast",
+  "icon": "minecraft:arrow",
+  "category": "hexcasting:patterns/spells",
+  "sortnum": 18,
+  "advancement": "hexcasting:root",
+  "read_by_default": true,
+  "pages": [
+    { "type": "patchouli:text", "text": "hex_ranthought.page.projectile_cast.intro" },
+    { "type": "hexcasting:pattern", "op_id": "hex_ranthought:projectile_cast", "anchor": "hex_ranthought:projectile_cast", "input": "position, velocity", "output": "", "text": "hex_ranthought.page.projectile_cast.pattern" }
+  ]
+}

@@ -16,6 +16,7 @@ import com.lanzr.hexranthought.casting.SwapEffectsAction;
 import com.lanzr.hexranthought.casting.KillPhantomAction;
 import com.lanzr.hexranthought.casting.ThaumicShockAction;
 import com.lanzr.hexranthought.casting.SpatialBladeAction;
+import com.lanzr.hexranthought.casting.ProjectileCastingAction;
 import com.lanzr.hexranthought.items.FidgetItem;
 import com.lanzr.hexranthought.items.DreidelFidgetItem;
 import com.lanzr.hexranthought.items.GloopifactItem;
@@ -115,6 +116,8 @@ public final class HexRanthought {
                 new KillPhantomAction());
         action(event, "thaumic_shock", "adawqadewdad", HexDir.NORTH_EAST,
                 new ThaumicShockAction());
+        action(event, "projectile_cast", "weqaqewdwqade", HexDir.EAST,
+                new ProjectileCastingAction());
         // NBT: start_dir 0; angles [0, 1, 5, 5, 5, 5, 5, 4, 0, 0, 0].
         action(event, "spatial_blade", "weqqqqqawww", HexDir.NORTH_EAST,
                 new SpatialBladeAction());
