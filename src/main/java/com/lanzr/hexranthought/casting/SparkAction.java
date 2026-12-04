@@ -10,11 +10,13 @@ import at.petrak.hexcasting.api.casting.eval.vm.SpellContinuation;
 import at.petrak.hexcasting.api.casting.iota.Iota;
 import at.petrak.hexcasting.api.misc.MediaConstants;
 import com.lanzr.hexranthought.HexRanthought;
-import com.lanzr.hexranthought.entities.LightningRodStuck;
+import com.lanzr.hexranthought.entities.LightningRodDamage;
 import com.lanzr.hexranthought.network.ArcNetwork;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundSource;
+import net.minecraft.world.effect.MobEffect;
+import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.phys.Vec3;
 
@@ -24,7 +26,8 @@ import java.util.List;
 public final class SparkAction implements SpellAction {
     private static final long COST = MediaConstants.DUST_UNIT;
     private static final float BASE_DAMAGE = 3.0f;
-    private static final float ROD_BONUS = 10.0f;
+    private static final float CHARGE_DAMAGE_PER_LEVEL = 10.0f;
+    private static final int CHARGE_DURATION_TICKS = 30 * 20;
 
     @Override public int getArgc() { return 1; }
 
@@ -66,10 +69,20 @@ public final class SparkAction implements SpellAction {
                     HexRanthought.THAUMIC_SHOCK_SOUND.get(), SoundSource.PLAYERS, 0.7f * (2.0f / 3.0f),
                     1.2f + (level.getRandom().nextFloat() - level.getRandom().nextFloat()) * 0.2f);
 
-            float damage = BASE_DAMAGE;
-            if (((LightningRodStuck) target).hex_ranthought$getStuckRodCount() > 0)
-                damage += ROD_BONUS;
-            target.hurt(level.damageSources().indirectMagic(caster, caster), damage);
+            MobEffect charged = HexRanthought.CHARGED.get();
+            MobEffectInstance charge = caster.getEffect(charged);
+            int chargeLevel = charge == null ? 0 : charge.getAmplifier() + 1;
+            float rodBonus = LightningRodDamage.bonusFor(target);
+            float damage = BASE_DAMAGE + CHARGE_DAMAGE_PER_LEVEL * chargeLevel + rodBonus;
+
+            boolean selfTarget = target == caster;
+            // Self-inflicted magic should still work on servers with PvP disabled.
+            boolean damaged = target.hurt(selfTarget ? level.damageSources().magic()
+                    : level.damageSources().indirectMagic(caster, caster), damage);
+            if (selfTarget && damaged && caster.isAlive()) {
+                int amplifier = rodBonus > 0.0f ? 1 : 0;
+                caster.forceAddEffect(new MobEffectInstance(charged, CHARGE_DURATION_TICKS, amplifier), caster);
+            }
         }
 
         @Override public CastingImage cast(CastingEnvironment env, CastingImage image) {

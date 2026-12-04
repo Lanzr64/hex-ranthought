@@ -29,6 +29,8 @@ import com.lanzr.hexranthought.recipe.TamedWolfBrainsweepSerializer;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.sounds.SoundEvent;
+import net.minecraft.world.effect.MobEffect;
+import net.minecraft.world.effect.MobEffectCategory;
 import net.minecraft.world.item.CreativeModeTab;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.BlockItem;
@@ -57,6 +59,7 @@ public final class HexRanthought {
     private static final DeferredRegister<Item> ITEMS = DeferredRegister.create(ForgeRegistries.ITEMS, ID);
     private static final DeferredRegister<EntityType<?>> ENTITIES = DeferredRegister.create(ForgeRegistries.ENTITY_TYPES, ID);
     private static final DeferredRegister<SoundEvent> SOUNDS = DeferredRegister.create(ForgeRegistries.SOUND_EVENTS, ID);
+    private static final DeferredRegister<MobEffect> EFFECTS = DeferredRegister.create(ForgeRegistries.MOB_EFFECTS, ID);
     private static final DeferredRegister<CreativeModeTab> TABS = DeferredRegister.create(Registries.CREATIVE_MODE_TAB, ID);
 
     public static final RegistryObject<GloopifactItem> GLOOPIFACT = ITEMS.register("gloopifact",
@@ -83,6 +86,8 @@ public final class HexRanthought {
                     .clientTrackingRange(4).updateInterval(20).build(ID + ":lightning_rod_arrow"));
     public static final RegistryObject<SoundEvent> THAUMIC_SHOCK_SOUND = SOUNDS.register("thaumic_shock",
             () -> SoundEvent.createVariableRangeEvent(new ResourceLocation(ID, "thaumic_shock")));
+    public static final RegistryObject<MobEffect> CHARGED = EFFECTS.register("charged",
+            () -> new MobEffect(MobEffectCategory.BENEFICIAL, 0x64D8FF) {});
     private static final RegistryObject<CreativeModeTab> TAB = TABS.register("general",
             () -> CreativeModeTab.builder().title(Component.translatable("itemGroup.hex_ranthought.general"))
                     .icon(() -> GLOOPIFACT.get().getDefaultInstance())
@@ -102,6 +107,7 @@ public final class HexRanthought {
         ITEMS.register(bus);
         ENTITIES.register(bus);
         SOUNDS.register(bus);
+        EFFECTS.register(bus);
         TABS.register(bus);
         TamedWolfBrainsweepSerializer.register(bus);
         bus.addListener(this::registerActions);
