@@ -73,5 +73,12 @@
   "hex_ranthought.page.spatial_blade.intro": "Spatial Blade is a great spell: its actual pattern varies by world and casting it requires enlightenment. It draws a straight cut from a starting position along a direction vector. Input the start position first and the direction second; the endpoint is their sum. Its visual uses the same simple texture style as Thaumic Shock.",
   "hex_ranthought.page.spatial_blade.pattern": "A living entity is hit only when the segment fully enters and exits its bounding box. Multipart entities are checked box by box. Base damage is 25 by default; damage is the sum of base damage × (length through each box / the longest of its X, Y, and Z dimensions), capped at 200 per entity. If two or more living entities are fully pierced, the spell fails and the casting player takes 2 damage. Media cost is 3 amethyst dust per unit of direction-vector length, rounded up to a whole media unit.",
   "hex_ranthought.page.amethyst_generator": "Every minute, the generator attempts to produce 16 items: a 5% chance of charged amethyst, a 1% chance of amethyst dust, and otherwise vanilla amethyst shards. Each product has its own internal slot. Hoppers or item pipes can extract from below; there is no interface. If the chosen slot cannot hold all 16 items, nothing is produced that minute. It only runs while its chunk is loaded and requires an iron pickaxe or better to mine.",
-  "hex_ranthought.page.amethyst_generator.brainsweep": "Flay an iron golem's mind into budding amethyst to turn the block into an Amethyst Generator. This costs 10 charged amethyst units of media."
+  "hex_ranthought.page.amethyst_generator.brainsweep": "Flay an iron golem's mind into budding amethyst to turn the block into an Amethyst Generator. This costs 10 charged amethyst units of media.",
+  "hex_ranthought.entry.brainsweep_recipes": "Flay Mind Recipes",
+  "hex_ranthought.brainsweep.tamed_wolf": "Tamed Wolf",
+  "hex_ranthought.page.brainsweep_recipes.wither_skeleton_skull": "A skeleton skull placed on the floor or on a wall can be used. The result is a standing wither skeleton skull.",
+  "hex_ranthought.page.brainsweep_recipes.ancient_debris": "Target a piglin and a nether wart block.",
+  "hex_ranthought.page.brainsweep_recipes.quenched_allay": "This recipe requires a tamed wolf.",
+  "hex_ranthought.page.brainsweep_recipes.crying_obsidian": "Target a blaze and a block of blue ice.",
+  "hex_ranthought.page.brainsweep_recipes.bookshelf": "Any librarian, including a novice, and any block in the planks tag will work."
 }

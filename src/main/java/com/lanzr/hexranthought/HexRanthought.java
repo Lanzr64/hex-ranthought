@@ -23,6 +23,7 @@ import com.lanzr.hexranthought.items.GloopifactItem;
 import com.lanzr.hexranthought.items.LibraryCardItem;
 import com.lanzr.hexranthought.network.FidgetNetwork;
 import com.lanzr.hexranthought.network.ArcNetwork;
+import com.lanzr.hexranthought.recipe.TamedWolfBrainsweepSerializer;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.CreativeModeTab;
@@ -87,6 +88,7 @@ public final class HexRanthought {
         BLOCK_ENTITIES.register(bus);
         ITEMS.register(bus);
         TABS.register(bus);
+        TamedWolfBrainsweepSerializer.register(bus);
         bus.addListener(this::registerActions);
         FidgetNetwork.init();
         ArcNetwork.init();

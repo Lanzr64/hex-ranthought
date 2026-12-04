@@ -4,6 +4,6 @@
   "package": "com.lanzr.hexranthought.mixin",
   "refmap": "hex_ranthought.refmap.json",
   "compatibilityLevel": "JAVA_17",
-  "mixins": ["AkashicReadMixin"],
+  "mixins": ["AkashicReadMixin", "BrainsweepRecipeMixin"],
   "injectors": { "defaultRequire": 1 }
 }

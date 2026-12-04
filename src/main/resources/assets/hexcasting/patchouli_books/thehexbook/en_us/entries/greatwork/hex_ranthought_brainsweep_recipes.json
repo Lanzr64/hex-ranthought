@@ -1,0 +1,34 @@
+{
+  "name": "hex_ranthought.entry.brainsweep_recipes",
+  "category": "hexcasting:greatwork",
+  "icon": "minecraft:wither_skeleton_skull",
+  "advancement": "hexcasting:enlightenment",
+  "sortnum": 1,
+  "pages": [
+    {
+      "type": "hexcasting:brainsweep",
+      "recipe": "hex_ranthought:brainsweep/wither_skeleton_skull",
+      "text": "hex_ranthought.page.brainsweep_recipes.wither_skeleton_skull"
+    },
+    {
+      "type": "hexcasting:brainsweep",
+      "recipe": "hex_ranthought:brainsweep/ancient_debris",
+      "text": "hex_ranthought.page.brainsweep_recipes.ancient_debris"
+    },
+    {
+      "type": "hexcasting:brainsweep",
+      "recipe": "hex_ranthought:brainsweep/quenched_allay",
+      "text": "hex_ranthought.page.brainsweep_recipes.quenched_allay"
+    },
+    {
+      "type": "hexcasting:brainsweep",
+      "recipe": "hex_ranthought:brainsweep/crying_obsidian",
+      "text": "hex_ranthought.page.brainsweep_recipes.crying_obsidian"
+    },
+    {
+      "type": "hexcasting:brainsweep",
+      "recipe": "hex_ranthought:brainsweep/bookshelf",
+      "text": "hex_ranthought.page.brainsweep_recipes.bookshelf"
+    }
+  ]
+}

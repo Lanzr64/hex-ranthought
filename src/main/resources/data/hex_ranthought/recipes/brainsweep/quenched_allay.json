@@ -1,0 +1,11 @@
+{
+  "type": "hex_ranthought:tamed_wolf_brainsweep",
+  "blockIn": {
+    "type": "block",
+    "block": "minecraft:budding_amethyst"
+  },
+  "cost": 1000000,
+  "result": {
+    "name": "hexcasting:quenched_allay"
+  }
+}
