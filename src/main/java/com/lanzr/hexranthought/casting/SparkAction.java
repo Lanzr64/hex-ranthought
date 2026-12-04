@@ -63,7 +63,7 @@ public final class SparkAction implements SpellAction {
                     .getColor((float) level.getGameTime(), start) & 0xFFFFFF;
             ArcNetwork.send(level, List.of(start, end), color);
             level.playSound(null, start.x, start.y, start.z,
-                    HexRanthought.THAUMIC_SHOCK_SOUND.get(), SoundSource.PLAYERS, 0.7f,
+                    HexRanthought.THAUMIC_SHOCK_SOUND.get(), SoundSource.PLAYERS, 0.7f * (2.0f / 3.0f),
                     1.2f + (level.getRandom().nextFloat() - level.getRandom().nextFloat()) * 0.2f);
 
             float damage = BASE_DAMAGE;

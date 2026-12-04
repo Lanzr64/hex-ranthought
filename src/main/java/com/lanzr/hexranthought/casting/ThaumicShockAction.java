@@ -132,7 +132,7 @@ public final class ThaumicShockAction implements SpellAction {
             }
             Vec3 origin = points.get(0);
             level.playSound(null, origin.x, origin.y, origin.z,
-                    HexRanthought.THAUMIC_SHOCK_SOUND.get(), SoundSource.PLAYERS, 1.0f,
+                    HexRanthought.THAUMIC_SHOCK_SOUND.get(), SoundSource.PLAYERS, 2.0f / 3.0f,
                     1.0f + (level.getRandom().nextFloat() - level.getRandom().nextFloat()) * 0.2f);
             ArcNetwork.send(level, points, color);
         }
