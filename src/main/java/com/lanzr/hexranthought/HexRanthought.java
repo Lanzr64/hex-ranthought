@@ -15,8 +15,10 @@ import com.lanzr.hexranthought.casting.SwapEntitiesAction;
 import com.lanzr.hexranthought.casting.SwapEffectsAction;
 import com.lanzr.hexranthought.casting.KillPhantomAction;
 import com.lanzr.hexranthought.casting.ThaumicShockAction;
+import com.lanzr.hexranthought.casting.SparkAction;
 import com.lanzr.hexranthought.casting.SpatialBladeAction;
 import com.lanzr.hexranthought.casting.ProjectileCastingAction;
+import com.lanzr.hexranthought.entities.LightningRodArrow;
 import com.lanzr.hexranthought.items.FidgetItem;
 import com.lanzr.hexranthought.items.DreidelFidgetItem;
 import com.lanzr.hexranthought.items.GloopifactItem;
@@ -26,9 +28,12 @@ import com.lanzr.hexranthought.network.ArcNetwork;
 import com.lanzr.hexranthought.recipe.TamedWolfBrainsweepSerializer;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.sounds.SoundEvent;
 import net.minecraft.world.item.CreativeModeTab;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.BlockItem;
+import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.MobCategory;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockBehaviour;
@@ -50,6 +55,8 @@ public final class HexRanthought {
     private static final DeferredRegister<Block> BLOCKS = DeferredRegister.create(ForgeRegistries.BLOCKS, ID);
     private static final DeferredRegister<BlockEntityType<?>> BLOCK_ENTITIES = DeferredRegister.create(ForgeRegistries.BLOCK_ENTITY_TYPES, ID);
     private static final DeferredRegister<Item> ITEMS = DeferredRegister.create(ForgeRegistries.ITEMS, ID);
+    private static final DeferredRegister<EntityType<?>> ENTITIES = DeferredRegister.create(ForgeRegistries.ENTITY_TYPES, ID);
+    private static final DeferredRegister<SoundEvent> SOUNDS = DeferredRegister.create(ForgeRegistries.SOUND_EVENTS, ID);
     private static final DeferredRegister<CreativeModeTab> TABS = DeferredRegister.create(Registries.CREATIVE_MODE_TAB, ID);
 
     public static final RegistryObject<GloopifactItem> GLOOPIFACT = ITEMS.register("gloopifact",
@@ -70,6 +77,12 @@ public final class HexRanthought {
     public static final RegistryObject<BlockEntityType<AmethystGeneratorBlockEntity>> AMETHYST_GENERATOR_BLOCK_ENTITY =
             BLOCK_ENTITIES.register("amethyst_generator", () -> BlockEntityType.Builder.of(
                     AmethystGeneratorBlockEntity::new, AMETHYST_GENERATOR.get()).build(null));
+    public static final RegistryObject<EntityType<LightningRodArrow>> LIGHTNING_ROD_ARROW =
+            ENTITIES.register("lightning_rod_arrow", () -> EntityType.Builder.<LightningRodArrow>of(
+                    LightningRodArrow::new, MobCategory.MISC).sized(0.5f, 0.5f)
+                    .clientTrackingRange(4).updateInterval(20).build(ID + ":lightning_rod_arrow"));
+    public static final RegistryObject<SoundEvent> THAUMIC_SHOCK_SOUND = SOUNDS.register("thaumic_shock",
+            () -> SoundEvent.createVariableRangeEvent(new ResourceLocation(ID, "thaumic_shock")));
     private static final RegistryObject<CreativeModeTab> TAB = TABS.register("general",
             () -> CreativeModeTab.builder().title(Component.translatable("itemGroup.hex_ranthought.general"))
                     .icon(() -> GLOOPIFACT.get().getDefaultInstance())
@@ -87,6 +100,8 @@ public final class HexRanthought {
         BLOCKS.register(bus);
         BLOCK_ENTITIES.register(bus);
         ITEMS.register(bus);
+        ENTITIES.register(bus);
+        SOUNDS.register(bus);
         TABS.register(bus);
         TamedWolfBrainsweepSerializer.register(bus);
         bus.addListener(this::registerActions);
@@ -118,6 +133,8 @@ public final class HexRanthought {
                 new KillPhantomAction());
         action(event, "thaumic_shock", "adawqadewdad", HexDir.NORTH_EAST,
                 new ThaumicShockAction());
+        // NBT: start_dir 0; angles [2, 2, 0, 4, 2].
+        action(event, "spark", "ddwad", HexDir.NORTH_EAST, new SparkAction());
         action(event, "projectile_cast", "weqaqewdwqade", HexDir.EAST,
                 new ProjectileCastingAction());
         // NBT: start_dir 0; angles [0, 1, 5, 5, 5, 5, 5, 4, 0, 0, 0].

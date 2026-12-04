@@ -1,0 +1,9 @@
+{
+  "thaumic_shock": {
+    "category": "players",
+    "sounds": [
+      "hex_ranthought:shock1",
+      "hex_ranthought:shock2"
+    ]
+  }
+}

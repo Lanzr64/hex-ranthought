@@ -2,6 +2,8 @@ package com.lanzr.hexranthought.client;
 
 import at.petrak.hexcasting.api.casting.iota.IotaType;
 import com.lanzr.hexranthought.HexRanthought;
+import net.minecraft.client.renderer.entity.LivingEntityRenderer;
+import net.minecraft.client.model.PlayerModel;
 import com.lanzr.hexranthought.items.LibraryCardItem;
 import net.minecraft.client.renderer.item.ItemProperties;
 import net.minecraft.client.KeyMapping;
@@ -9,6 +11,7 @@ import com.mojang.blaze3d.platform.InputConstants;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.level.Level;
 import net.minecraftforge.api.distmarker.Dist;
+import net.minecraftforge.client.event.EntityRenderersEvent;
 import net.minecraftforge.client.event.RegisterColorHandlersEvent;
 import net.minecraftforge.client.event.RegisterKeyMappingsEvent;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
@@ -56,5 +59,25 @@ public final class HexRanthoughtClient {
                 HexRanthought.GLOOPIFACT.get());
         event.register((stack, layer) -> layer == 0 ? HexRanthought.DREIDEL_FIDGET.get().getColor(stack) : 0xffffff,
                 HexRanthought.DREIDEL_FIDGET.get());
+    }
+
+    @SubscribeEvent public static void renderers(EntityRenderersEvent.RegisterRenderers event) {
+        event.registerEntityRenderer(HexRanthought.LIGHTNING_ROD_ARROW.get(), LightningRodArrowRenderer::new);
+    }
+
+    @SubscribeEvent public static void layers(EntityRenderersEvent.AddLayers event) {
+        for (String skin : event.getSkins()) addRodLayer(event.getSkin(skin), event.getContext());
+        for (Object renderer : event.getContext().getEntityRenderDispatcher().renderers.values()) {
+            if (renderer instanceof LivingEntityRenderer<?, ?> living)
+                addRodLayer(living, event.getContext());
+        }
+    }
+
+    @SuppressWarnings({"rawtypes", "unchecked"})
+    private static void addRodLayer(LivingEntityRenderer<?, ?> renderer, net.minecraft.client.renderer.entity.EntityRendererProvider.Context context) {
+        if (renderer != null && renderer.getModel() instanceof PlayerModel)
+            ((LivingEntityRenderer) renderer).addLayer(new LightningRodStuckLayer(context, (LivingEntityRenderer) renderer));
+        else if (renderer != null)
+            ((LivingEntityRenderer) renderer).addLayer(new GenericLightningRodStuckLayer(context, (LivingEntityRenderer) renderer));
     }
 }

@@ -14,11 +14,14 @@ import at.petrak.hexcasting.api.casting.mishaps.MishapInvalidIota;
 import at.petrak.hexcasting.api.casting.mishaps.Mishap;
 import at.petrak.hexcasting.api.misc.MediaConstants;
 import at.petrak.hexcasting.api.pigment.FrozenPigment;
+import com.lanzr.hexranthought.HexRanthought;
+import com.lanzr.hexranthought.entities.LightningRodDamage;
 import com.lanzr.hexranthought.network.ArcNetwork;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.decoration.ArmorStand;
@@ -124,8 +127,13 @@ public final class ThaumicShockAction implements SpellAction {
             float damage = damageFor(ordered.size());
             Entity caster = env.getCastingEntity();
             for (LivingEntity target : ordered) {
-                target.hurt(level.damageSources().thrown(caster, caster), damage);
+                target.hurt(level.damageSources().thrown(caster, caster),
+                        damage + LightningRodDamage.bonusFor(target));
             }
+            Vec3 origin = points.get(0);
+            level.playSound(null, origin.x, origin.y, origin.z,
+                    HexRanthought.THAUMIC_SHOCK_SOUND.get(), SoundSource.PLAYERS, 1.0f,
+                    1.0f + (level.getRandom().nextFloat() - level.getRandom().nextFloat()) * 0.2f);
             ArcNetwork.send(level, points, color);
         }
 
