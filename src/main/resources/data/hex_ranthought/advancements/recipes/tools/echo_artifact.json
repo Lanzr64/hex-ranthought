@@ -1,0 +1,16 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_staff": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": { "items": [{ "tag": "hexcasting:staves" }] }
+    },
+    "has_the_recipe": {
+      "trigger": "minecraft:recipe_unlocked",
+      "conditions": { "recipe": "hex_ranthought:echo_artifact" }
+    }
+  },
+  "requirements": [["has_staff", "has_the_recipe"]],
+  "rewards": { "recipes": ["hex_ranthought:echo_artifact"] },
+  "sends_telemetry_event": false
+}

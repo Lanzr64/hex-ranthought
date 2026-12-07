@@ -1,0 +1,4 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": { "layer0": "hex_ranthought:item/echo_artifact/tuning_fork" }
+}

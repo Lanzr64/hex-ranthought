@@ -1,0 +1,19 @@
+{
+  "name": "item.hex_ranthought.echo_artifact",
+  "icon": "hex_ranthought:echo_artifact",
+  "category": "hexcasting:items",
+  "sortnum": 15,
+  "advancement": "hexcasting:root",
+  "read_by_default": true,
+  "pages": [
+    {
+      "type": "patchouli:crafting",
+      "recipe": "hex_ranthought:echo_artifact",
+      "text": "hex_ranthought.page.echo_artifact"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "hex_ranthought.page.echo_artifact.appearance"
+    }
+  ]
+}

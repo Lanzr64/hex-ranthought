@@ -1,6 +1,7 @@
 package com.lanzr.hexranthought.client;
 
 import at.petrak.hexcasting.api.casting.iota.IotaType;
+import at.petrak.hexcasting.common.items.storage.ItemFocus;
 import com.lanzr.hexranthought.HexRanthought;
 import net.minecraft.client.renderer.entity.LivingEntityRenderer;
 import net.minecraft.client.model.PlayerModel;
@@ -30,6 +31,9 @@ public final class HexRanthoughtClient {
 
     @SubscribeEvent public static void setup(FMLClientSetupEvent event) {
         event.enqueueWork(() -> {
+            var artifact = HexRanthought.ECHO_ARTIFACT.get();
+            ItemProperties.register(artifact, ItemFocus.VARIANT_PRED,
+                    (stack, level, holder, seed) -> artifact.getVariant(stack));
             ItemProperties.register(HexRanthought.GLOOPIFACT.get(),
                     new ResourceLocation("hexcasting", "overlay_layer"),
                     (stack, level, holder, seed) -> {
@@ -54,6 +58,8 @@ public final class HexRanthoughtClient {
     }
 
     @SubscribeEvent public static void colors(RegisterColorHandlersEvent.Item event) {
+        var artifact = HexRanthought.ECHO_ARTIFACT.get();
+        event.register((stack, layer) -> artifact.hasHex(stack) ? 0xFFFFFF : 0x9BAAB0, artifact);
         event.register((stack, layer) -> layer == 1 && HexRanthought.GLOOPIFACT.get().readIotaTag(stack) != null
                         ? IotaType.getColor(HexRanthought.GLOOPIFACT.get().readIotaTag(stack)) : 0xffffff,
                 HexRanthought.GLOOPIFACT.get());

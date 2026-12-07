@@ -12,6 +12,7 @@ import com.lanzr.hexranthought.casting.GloopifactAction;
 import com.lanzr.hexranthought.casting.OrchardAction;
 import com.lanzr.hexranthought.casting.GloopimindAction;
 import com.lanzr.hexranthought.casting.SwapEntitiesAction;
+import com.lanzr.hexranthought.casting.EchoPoseAction;
 import com.lanzr.hexranthought.casting.SwapEffectsAction;
 import com.lanzr.hexranthought.casting.KillPhantomAction;
 import com.lanzr.hexranthought.casting.ThaumicShockAction;
@@ -24,6 +25,7 @@ import com.lanzr.hexranthought.items.DreidelFidgetItem;
 import com.lanzr.hexranthought.items.GloopifactItem;
 import com.lanzr.hexranthought.items.LibraryCardItem;
 import com.lanzr.hexranthought.network.FidgetNetwork;
+import com.lanzr.hexranthought.items.EchoArtifactItem;
 import com.lanzr.hexranthought.network.ArcNetwork;
 import com.lanzr.hexranthought.recipe.TamedWolfBrainsweepSerializer;
 import net.minecraft.core.registries.Registries;
@@ -34,6 +36,7 @@ import net.minecraft.world.effect.MobEffectCategory;
 import net.minecraft.world.item.CreativeModeTab;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.BlockItem;
+import net.minecraft.world.item.Rarity;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.MobCategory;
 import net.minecraft.world.level.block.Block;
@@ -77,6 +80,8 @@ public final class HexRanthought {
                     .requiresCorrectToolForDrops()));
     public static final RegistryObject<Item> AMETHYST_GENERATOR_ITEM = ITEMS.register("amethyst_generator",
             () -> new BlockItem(AMETHYST_GENERATOR.get(), new Item.Properties()));
+    public static final RegistryObject<EchoArtifactItem> ECHO_ARTIFACT = ITEMS.register("echo_artifact",
+            () -> new EchoArtifactItem(new Item.Properties().stacksTo(1).rarity(Rarity.RARE)));
     public static final RegistryObject<BlockEntityType<AmethystGeneratorBlockEntity>> AMETHYST_GENERATOR_BLOCK_ENTITY =
             BLOCK_ENTITIES.register("amethyst_generator", () -> BlockEntityType.Builder.of(
                     AmethystGeneratorBlockEntity::new, AMETHYST_GENERATOR.get()).build(null));
@@ -98,6 +103,7 @@ public final class HexRanthought {
                         out.accept(RAINBOW_AMOGUS_FIDGET.get());
                         out.accept(LIBRARY_CARD.get());
                         out.accept(AMETHYST_GENERATOR_ITEM.get());
+                        out.accept(ECHO_ARTIFACT.get());
                     }).build());
 
     public HexRanthought() {
@@ -143,6 +149,10 @@ public final class HexRanthought {
         action(event, "spark", "ddwad", HexDir.NORTH_EAST, new SparkAction());
         action(event, "projectile_cast", "weqaqewdwqade", HexDir.EAST,
                 new ProjectileCastingAction());
+        action(event, "echo_compass", "aqqqqwwaa", HexDir.NORTH_EAST,
+                new EchoPoseAction(EchoPoseAction.Source.EYE_POSITION));
+        action(event, "echo_sighting", "aqqqqwwwa", HexDir.NORTH_EAST,
+                new EchoPoseAction(EchoPoseAction.Source.LOOK_DIRECTION));
         // NBT: start_dir 0; angles [0, 1, 5, 5, 5, 5, 5, 4, 0, 0, 0].
         action(event, "spatial_blade", "weqqqqqawww", HexDir.NORTH_EAST,
                 new SpatialBladeAction());

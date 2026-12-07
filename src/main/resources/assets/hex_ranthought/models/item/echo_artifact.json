@@ -1,0 +1,13 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "hex_ranthought:item/echo_artifact"
+  },
+  "overrides": [
+    { "predicate": { "hexcasting:variant": 1 }, "model": "hex_ranthought:item/echo_artifact/beetle" },
+    { "predicate": { "hexcasting:variant": 2 }, "model": "hex_ranthought:item/echo_artifact/prism" },
+    { "predicate": { "hexcasting:variant": 3 }, "model": "hex_ranthought:item/echo_artifact/compass" },
+    { "predicate": { "hexcasting:variant": 4 }, "model": "hex_ranthought:item/echo_artifact/tuning_fork" },
+    { "predicate": { "hexcasting:variant": 5 }, "model": "hex_ranthought:item/echo_artifact/pendant" }
+  ]
+}

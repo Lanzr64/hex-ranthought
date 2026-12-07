@@ -1,0 +1,26 @@
+{
+  "name": "hex_ranthought.entry.echo_artifact_patterns",
+  "icon": "hex_ranthought:echo_artifact",
+  "category": "hexcasting:patterns",
+  "sortnum": 20,
+  "advancement": "hexcasting:root",
+  "read_by_default": true,
+  "pages": [
+    {
+      "type": "hexcasting:pattern",
+      "op_id": "hex_ranthought:echo_compass",
+      "anchor": "echo_compass",
+      "input": "",
+      "output": "vector",
+      "text": "hex_ranthought.page.echo_compass"
+    },
+    {
+      "type": "hexcasting:pattern",
+      "op_id": "hex_ranthought:echo_sighting",
+      "anchor": "echo_sighting",
+      "input": "",
+      "output": "vector",
+      "text": "hex_ranthought.page.echo_sighting"
+    }
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    " E ",
+    "DAD",
+    " M "
+  ],
+  "key": {
+    "E": { "item": "minecraft:echo_shard" },
+    "D": { "item": "minecraft:diamond" },
+    "A": { "item": "hexcasting:charged_amethyst" },
+    "M": { "tag": "minecraft:music_discs" }
+  },
+  "result": { "item": "hex_ranthought:echo_artifact" }
+}
