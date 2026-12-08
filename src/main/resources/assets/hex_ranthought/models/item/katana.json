@@ -1,124 +1,17 @@
 {
-  "parent": "hex_ranthought:item/katana_blade",
-  "display": {
-    "gui": {
-      "rotation": [
-        24,
-        -35,
-        -42
-      ],
-      "translation": [
-        0,
-        -2.2,
-        0
-      ],
-      "scale": [
-        0.77,
-        0.77,
-        0.77
-      ]
-    },
-    "ground": {
-      "rotation": [
-        0,
-        0,
-        45
-      ],
-      "translation": [
-        0,
-        3,
-        0
-      ],
-      "scale": [
-        0.52,
-        0.52,
-        0.52
-      ]
-    },
-    "fixed": {
-      "rotation": [
-        0,
-        0,
-        45
-      ],
-      "translation": [
-        1,
-        -2,
-        0
-      ],
-      "scale": [
-        0.65,
-        0.65,
-        0.65
-      ]
-    },
-    "thirdperson_righthand": {
-      "rotation": [
-        0,
-        90,
-        25
-      ],
-      "translation": [
-        0,
-        2,
-        1
-      ],
-      "scale": [
-        0.83,
-        0.83,
-        0.83
-      ]
-    },
-    "thirdperson_lefthand": {
-      "rotation": [
-        0,
-        90,
-        25
-      ],
-      "translation": [
-        0,
-        2,
-        1
-      ],
-      "scale": [
-        0.83,
-        0.83,
-        0.83
-      ]
-    },
-    "firstperson_righthand": {
-      "rotation": [
-        0,
-        -90,
-        25
-      ],
-      "translation": [
-        1,
-        3,
-        0
-      ],
-      "scale": [
-        0.75,
-        0.75,
-        0.75
-      ]
-    },
-    "firstperson_lefthand": {
-      "rotation": [
-        0,
-        90,
-        -25
-      ],
-      "translation": [
-        1,
-        3,
-        0
-      ],
-      "scale": [
-        0.75,
-        0.75,
-        0.75
-      ]
+  "parent": "hex_ranthought:item/katana_display",
+  "loader": "forge:composite",
+  "textures": {
+    "particle": "minecraft:block/obsidian"
+  },
+  "children": {
+    "blade": { "parent": "hex_ranthought:item/katana_blade" },
+    "scabbard": { "parent": "hex_ranthought:item/katana_scabbard" }
+  },
+  "overrides": [
+    {
+      "predicate": { "hex_ranthought:drawn": 1.0 },
+      "model": "hex_ranthought:item/katana_drawn"
     }
-  }
+  ]
 }

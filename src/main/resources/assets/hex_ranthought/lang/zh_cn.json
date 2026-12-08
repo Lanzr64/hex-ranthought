@@ -3,7 +3,7 @@
   "item.hex_ranthought.echo_artifact": "回响造物",
   "item.hex_ranthought.katana": "太刀",
   "key.hex_ranthought.katana": "太刀拔刀／收刀",
-  "hex_ranthought.page.katana": "主手持太刀时，按拔刀／收刀键（默认 R）切换状态。出鞘后按攻击键挥出横斩。动作结束后才能再次挥刀或收刀。",
+  "hex_ranthought.page.katana": "紫水晶嵌入笔直的刀脊与深紫刀鞘，浅色缠柄下露出晶色底衬。主手持太刀时，按拔刀／收刀键（默认 R）切换状态。出鞘后可像普通剑一样攻击。",
   "hexcasting.action.hex_ranthought:echo_compass": "回响指南针之纯化",
   "hexcasting.action.hex_ranthought:echo_sighting": "回响照准仪之纯化",
   "hexcasting.spell.hex_ranthought:echo_compass": "回响指南针之纯化",

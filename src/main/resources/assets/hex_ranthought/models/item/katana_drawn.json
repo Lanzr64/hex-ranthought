@@ -1,0 +1,9 @@
+{
+  "parent": "hex_ranthought:item/katana_display",
+  "loader": "forge:obj",
+  "model": "hex_ranthought:models/item/katana_blade.obj",
+  "automatic_culling": false,
+  "textures": {
+    "particle": "minecraft:block/iron_block"
+  }
+}

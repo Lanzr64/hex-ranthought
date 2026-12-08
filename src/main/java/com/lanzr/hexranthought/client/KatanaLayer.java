@@ -10,6 +10,7 @@ import net.minecraft.client.renderer.entity.layers.RenderLayer;
 import net.minecraft.client.renderer.entity.player.PlayerRenderer;
 import net.minecraft.world.entity.HumanoidArm;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.ItemDisplayContext;
 
 final class KatanaLayer extends RenderLayer<AbstractClientPlayer, PlayerModel<AbstractClientPlayer>> {
     KatanaLayer(PlayerRenderer renderer) {
@@ -29,13 +30,17 @@ final class KatanaLayer extends RenderLayer<AbstractClientPlayer, PlayerModel<Ab
         belt.mulPose(Axis.ZP.rotationDegrees(side * -44));
         belt.mulPose(Axis.XP.rotationDegrees(19));
         KatanaClient.renderPart(KatanaClient.SCABBARD, stack, pose, belt, buffers, light);
+        float withdrawal = KatanaClient.withdrawal(player, partialTick);
+        if (withdrawal == 1) return;
 
         PoseStack hand = new PoseStack();
         getParentModel().translateToHand(player.getMainArm(), hand);
-        hand.translate(0, 0.57F, -0.04F);
-        hand.mulPose(Axis.XP.rotationDegrees(210));
-        hand.mulPose(Axis.ZP.rotationDegrees(side * 28));
-        float withdrawal = KatanaClient.withdrawal(player, stack, partialTick);
+        hand.mulPose(Axis.XP.rotationDegrees(-90));
+        hand.mulPose(Axis.YP.rotationDegrees(180));
+        hand.translate(side / 16, 0.125F, -0.625F);
+        KatanaClient.applyItemTransform(hand, stack, player.getMainArm() == HumanoidArm.RIGHT
+                ? ItemDisplayContext.THIRD_PERSON_RIGHT_HAND : ItemDisplayContext.THIRD_PERSON_LEFT_HAND,
+                player.getMainArm());
         KatanaClient.renderPart(KatanaClient.BLADE, stack, pose,
                 KatanaClient.bladePose(belt, hand, withdrawal), buffers, light);
     }

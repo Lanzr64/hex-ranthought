@@ -17,19 +17,19 @@ import net.minecraftforge.network.simple.SimpleChannel;
 import java.util.Optional;
 
 public final class KatanaNetwork {
-    private static final String VERSION = "1";
+    private static final String VERSION = "2";
     private static final SimpleChannel CHANNEL = NetworkRegistry.newSimpleChannel(
             new ResourceLocation(HexRanthought.ID, "katana"), () -> VERSION, VERSION::equals, VERSION::equals);
 
     private KatanaNetwork() {}
 
     public static void init() {
-        CHANNEL.registerMessage(0, Request.class, (msg, buf) -> buf.writeBoolean(msg.toggle),
-                buf -> new Request(buf.readBoolean()), (msg, context) -> {
+        CHANNEL.registerMessage(0, Toggle.class, (msg, buf) -> {},
+                buf -> new Toggle(), (msg, context) -> {
                     var ctx = context.get();
                     ctx.enqueueWork(() -> {
                         ServerPlayer player = ctx.getSender();
-                        if (player != null) KatanaCombat.request(player, msg.toggle);
+                        if (player != null) KatanaCombat.requestToggle(player);
                     });
                     ctx.setPacketHandled(true);
                 }, Optional.of(NetworkDirection.PLAY_TO_SERVER));
@@ -41,8 +41,8 @@ public final class KatanaNetwork {
         }, Optional.of(NetworkDirection.PLAY_TO_CLIENT));
     }
 
-    public static void request(boolean toggle) {
-        CHANNEL.sendToServer(new Request(toggle));
+    public static void requestToggle() {
+        CHANNEL.sendToServer(new Toggle());
     }
 
     public static void broadcast(ServerPlayer player, Action action, long start) {
@@ -54,7 +54,7 @@ public final class KatanaNetwork {
         CHANNEL.send(PacketDistributor.PLAYER.with(() -> watcher), new Animation(player.getId(), action, start));
     }
 
-    private record Request(boolean toggle) {}
+    private record Toggle() {}
 
     private record Animation(int entity, Action action, long start) {
         private void encode(FriendlyByteBuf buf) {

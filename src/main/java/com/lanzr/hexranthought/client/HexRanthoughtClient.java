@@ -2,6 +2,8 @@ package com.lanzr.hexranthought.client;
 
 import at.petrak.hexcasting.common.items.storage.ItemFocus;
 import com.lanzr.hexranthought.HexRanthought;
+import com.lanzr.hexranthought.items.KatanaItem;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.client.renderer.item.ItemProperties;
 import net.minecraft.client.renderer.entity.LivingEntityRenderer;
 import net.minecraft.client.renderer.entity.player.PlayerRenderer;
@@ -24,6 +26,8 @@ public final class HexRanthoughtClient {
             var artifact = HexRanthought.ECHO_ARTIFACT.get();
             ItemProperties.register(artifact, ItemFocus.VARIANT_PRED,
                     (stack, level, holder, seed) -> artifact.getVariant(stack));
+            ItemProperties.register(HexRanthought.KATANA.get(), new ResourceLocation(HexRanthought.ID, "drawn"),
+                    (stack, level, holder, seed) -> KatanaItem.isDrawn(stack) ? 1.0F : 0.0F);
         });
     }
 

@@ -1,9 +1,8 @@
 {
-  "textures": {"wood":"minecraft:block/polished_blackstone","trim":"minecraft:block/raw_gold_block","particle":"minecraft:block/polished_blackstone"},
-  "elements": [
-    {"from":[6.84,8.22,7.08],"to":[9.04,21.3,8.92],"faces":{"north":{"texture":"#wood","uv":[3,2,13,14]},"east":{"texture":"#wood","uv":[3,2,13,14]},"south":{"texture":"#wood","uv":[3,2,13,14]},"west":{"texture":"#wood","uv":[3,2,13,14]},"up":{"texture":"#wood","uv":[3,2,13,14]},"down":{"texture":"#wood","uv":[3,2,13,14]}}},
-    {"from":[6.64,8.19,7.03],"to":[9.17,8.95,8.97],"faces":{"north":{"texture":"#trim","uv":[3,2,13,14]},"east":{"texture":"#trim","uv":[3,2,13,14]},"south":{"texture":"#trim","uv":[3,2,13,14]},"west":{"texture":"#trim","uv":[3,2,13,14]},"up":{"texture":"#trim","uv":[3,2,13,14]},"down":{"texture":"#trim","uv":[3,2,13,14]}}},
-    {"from":[6.55,21.3,7.1],"to":[8.7,23.35,8.9],"faces":{"north":{"texture":"#wood","uv":[3,2,13,14]},"east":{"texture":"#wood","uv":[3,2,13,14]},"south":{"texture":"#wood","uv":[3,2,13,14]},"west":{"texture":"#wood","uv":[3,2,13,14]},"up":{"texture":"#wood","uv":[3,2,13,14]},"down":{"texture":"#wood","uv":[3,2,13,14]}}},
-    {"from":[6.47,22.6,7.05],"to":[8.77,23.34,8.95],"faces":{"north":{"texture":"#trim","uv":[3,2,13,14]},"east":{"texture":"#trim","uv":[3,2,13,14]},"south":{"texture":"#trim","uv":[3,2,13,14]},"west":{"texture":"#trim","uv":[3,2,13,14]},"up":{"texture":"#trim","uv":[3,2,13,14]},"down":{"texture":"#trim","uv":[3,2,13,14]}}}
-  ]
+  "loader": "forge:obj",
+  "model": "hex_ranthought:models/item/katana_scabbard.obj",
+  "automatic_culling": false,
+  "textures": {
+    "particle": "minecraft:block/obsidian"
+  }
 }

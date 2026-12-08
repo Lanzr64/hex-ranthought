@@ -13,6 +13,7 @@
   ],
   "client": [
     "ItemInHandKatanaMixin",
+    "ItemInHandRendererInvoker",
     "PlayerModelKatanaMixin"
   ],
   "injectors": { "defaultRequire": 1 }
