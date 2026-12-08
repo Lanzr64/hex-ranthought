@@ -97,7 +97,8 @@ public final class KatanaClient {
         if (player == null || event.getHand() != InteractionHand.MAIN_HAND
                 || !(stack.getItem() instanceof KatanaItem)) return;
         float withdrawal = withdrawal(player, event.getPartialTick());
-        if (withdrawal == 1) return;
+        // Vanilla can still hold the previous sheathed stack when the draw animation finishes.
+        if (withdrawal == 1 && KatanaItem.isDrawn(stack)) return;
         event.setCanceled(true);
 
         PoseStack view = event.getPoseStack();
@@ -122,11 +123,13 @@ public final class KatanaClient {
 
         PoseStack blade = bladePose(belt, hand, withdrawal);
         // Lower the empty scabbard out of view after the blade clears the mouth.
-        PoseStack scabbard = new PoseStack();
-        float lowering = smooth(Mth.clamp((withdrawal - 0.60F) / 0.40F, 0, 1));
-        scabbard.translate(0, -0.65F * lowering, 0);
-        applyPose(scabbard, belt);
-        renderPart(SCABBARD, stack, view, scabbard, event.getMultiBufferSource(), event.getPackedLight());
+        if (withdrawal < 1) {
+            PoseStack scabbard = new PoseStack();
+            float lowering = smooth(Mth.clamp((withdrawal - 0.60F) / 0.40F, 0, 1));
+            scabbard.translate(0, -0.65F * lowering, 0);
+            applyPose(scabbard, belt);
+            renderPart(SCABBARD, stack, view, scabbard, event.getMultiBufferSource(), event.getPackedLight());
+        }
 
         renderPart(BLADE, stack, view, blade, event.getMultiBufferSource(), event.getPackedLight());
     }

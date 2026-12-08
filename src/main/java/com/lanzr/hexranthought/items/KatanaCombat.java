@@ -43,6 +43,7 @@ public final class KatanaCombat {
         ServerLevel level = player.serverLevel();
         long start = level.getGameTime();
         ACTIVE.put(player, new Transition(action, level, stack, player.getInventory().selected, start));
+        KatanaItem.setDrawn(stack, action == Action.DRAW);
         KatanaNetwork.broadcast(player, action, start);
         level.playSound(null, player, SoundEvents.ARMOR_EQUIP_IRON, SoundSource.PLAYERS,
                 0.5F, drawn ? 0.75F : 1.35F);
@@ -59,7 +60,6 @@ public final class KatanaCombat {
             ACTIVE.remove(player);
             KatanaNetwork.broadcast(player, Action.IDLE, player.level().getGameTime());
         } else if (transition.level.getGameTime() - transition.start >= transition.action.duration) {
-            KatanaItem.setDrawn(transition.stack, transition.action == Action.DRAW);
             ACTIVE.remove(player);
         }
     }

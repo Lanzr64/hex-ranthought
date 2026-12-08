@@ -21,7 +21,7 @@ map_Kd minecraft:block/purple_terracotta
 newmtl trim
 Kd 1 1 1
 Ka 0 0 0
-map_Kd minecraft:block/gold_block
+map_Kd minecraft:block/amethyst_block
 
 newmtl crystal
 Kd 1 1 1
