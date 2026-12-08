@@ -24,9 +24,6 @@ import java.util.Random;
 public final class ArcClientEffects {
     private static final ResourceLocation TEXTURE =
             new ResourceLocation(HexRanthought.ID, "textures/effects/arc_essentia.png");
-    private static final ResourceLocation BLADE_TEXTURE =
-            new ResourceLocation(HexRanthought.ID, "textures/effects/spatial_blade_line.png");
-
     private ArcClientEffects() {}
 
     public static void show(List<Vec3> points, int color) {
@@ -54,7 +51,7 @@ public final class ArcClientEffects {
             this.rCol = ((color >> 16) & 255) / 255.0f;
             this.gCol = ((color >> 8) & 255) / 255.0f;
             this.bCol = (color & 255) / 255.0f;
-            this.lifetime = 3;
+            this.lifetime = straight ? 5 : 3;
             this.hasPhysics = false;
         }
 
@@ -72,12 +69,14 @@ public final class ArcClientEffects {
             RenderSystem.blendFunc(GlStateManager.SourceFactor.SRC_ALPHA, GlStateManager.DestFactor.ONE);
             RenderSystem.depthMask(false);
             RenderSystem.disableCull();
-            RenderSystem.setShader(GameRenderer::getPositionColorTexShader);
-            RenderSystem.setShaderTexture(0, straight ? BLADE_TEXTURE : TEXTURE);
+            RenderSystem.setShader(straight ? GameRenderer::getPositionColorShader
+                    : GameRenderer::getPositionColorTexShader);
+            if (!straight) RenderSystem.setShaderTexture(0, TEXTURE);
 
             Tesselator tessellator = Tesselator.getInstance();
             BufferBuilder buffer = tessellator.getBuilder();
-            buffer.begin(VertexFormat.Mode.QUADS, DefaultVertexFormat.POSITION_COLOR_TEX);
+            buffer.begin(VertexFormat.Mode.QUADS,
+                    straight ? DefaultVertexFormat.POSITION_COLOR : DefaultVertexFormat.POSITION_COLOR_TEX);
             Vec3 cameraPos = camera.getPosition();
             for (int segment = 0; segment < anchors.size() - 1; segment++)
                 if (straight)
@@ -96,13 +95,47 @@ public final class ArcClientEffects {
                                            float opacity) {
             double length = start.distanceTo(end);
             if (length < 0.001) return;
-            int steps = Math.max(1, (int) Math.ceil(length));
+            int steps = Math.max(8, Math.min(160, (int) Math.ceil(length * 4)));
+            Vec3 axis = end.subtract(start);
+            Vec3 side = axis.cross(camera.subtract(start.add(end).scale(0.5)));
+            if (side.lengthSqr() < 1.0e-8) side = axis.cross(new Vec3(0, 1, 0));
+            if (side.lengthSqr() < 1.0e-8) side = axis.cross(new Vec3(1, 0, 0));
+            side = side.normalize();
             for (int i = 0; i < steps; i++) {
-                Vec3 from = start.lerp(end, (double) i / steps);
-                Vec3 to = start.lerp(end, (double) (i + 1) / steps);
-                drawRibbon(buffer, camera, from, to, 0.055, opacity * 0.7f);
-                drawRibbon(buffer, camera, from, to, 0.018, opacity);
+                double fromT = (double) i / steps;
+                double toT = (double) (i + 1) / steps;
+                Vec3 from = start.lerp(end, fromT);
+                Vec3 to = start.lerp(end, toT);
+                float fromWidth = bladeWidth(fromT);
+                float toWidth = bladeWidth(toT);
+                // Additive layers give the cut a blue halo, a cyan body, and a hot white edge.
+                drawBladeQuad(buffer, camera, from, to, side, fromWidth * 0.42, toWidth * 0.42,
+                        0.10f, 0.37f, 1.0f, opacity * 0.24f);
+                drawBladeQuad(buffer, camera, from, to, side, fromWidth * 0.25, toWidth * 0.25,
+                        0.15f, 0.88f, 1.0f, opacity * 0.62f);
+                drawBladeQuad(buffer, camera, from, to, side, fromWidth * 0.11, toWidth * 0.11,
+                        0.9f, 1.0f, 1.0f, opacity);
             }
+        }
+
+        private float bladeWidth(double progress) {
+            double taper = Math.pow(Math.sin(Math.PI * progress), 0.5);
+            double edge = 1.0 + 0.12 * Math.sin(progress * 43.0 + (seed & 1023))
+                    + 0.07 * Math.sin(progress * 91.0 + ((seed >>> 10) & 1023));
+            return (float) Math.max(0, taper * edge);
+        }
+
+        private void drawBladeQuad(BufferBuilder buffer, Vec3 camera, Vec3 from, Vec3 to,
+                                   Vec3 side, double fromWidth, double toWidth,
+                                   float red, float green, float blue, float opacity) {
+            bladeVertex(buffer, from.add(side.scale(fromWidth)).subtract(camera), red, green, blue, opacity);
+            bladeVertex(buffer, from.subtract(side.scale(fromWidth)).subtract(camera), red, green, blue, opacity);
+            bladeVertex(buffer, to.subtract(side.scale(toWidth)).subtract(camera), red, green, blue, opacity);
+            bladeVertex(buffer, to.add(side.scale(toWidth)).subtract(camera), red, green, blue, opacity);
+        }
+
+        private void bladeVertex(BufferBuilder buffer, Vec3 pos, float red, float green, float blue, float opacity) {
+            buffer.vertex(pos.x, pos.y, pos.z).color(red, green, blue, opacity).endVertex();
         }
 
         private void renderSegment(BufferBuilder buffer, Vec3 camera, Vec3 start, Vec3 end,

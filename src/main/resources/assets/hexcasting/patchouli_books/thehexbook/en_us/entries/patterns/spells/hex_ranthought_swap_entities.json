@@ -1,5 +1,5 @@
 {
-  "name": "hexcasting.spell.hex_ranthought:swap_entities",
+  "name": "hex_ranthought.entry.game_of_injustice",
   "icon": "minecraft:ender_pearl",
   "category": "hexcasting:patterns/spells",
   "sortnum": 14,
@@ -7,6 +7,10 @@
   "read_by_default": true,
   "pages": [
     { "type": "patchouli:text", "text": "hex_ranthought.page.swap_entities.intro" },
-    { "type": "hexcasting:pattern", "op_id": "hex_ranthought:swap_entities", "anchor": "hex_ranthought:swap_entities", "input": "entity, entity", "output": "", "text": "hex_ranthought.page.swap_entities.pattern" }
+    { "type": "hexcasting:pattern", "op_id": "hex_ranthought:swap_entities", "anchor": "hex_ranthought:swap_entities", "input": "entity, entity", "output": "", "text": "hex_ranthought.page.swap_entities.pattern" },
+    { "type": "patchouli:text", "text": "hex_ranthought.page.swap_effects.intro" },
+    { "type": "hexcasting:pattern", "op_id": "hex_ranthought:swap_effects", "anchor": "hex_ranthought:swap_effects", "input": "entity, entity", "output": "", "text": "hex_ranthought.page.swap_effects.pattern" },
+    { "type": "patchouli:text", "text": "hex_ranthought.page.swap_blocks.intro" },
+    { "type": "hexcasting:pattern", "op_id": "hex_ranthought:swap_blocks", "anchor": "hex_ranthought:swap_blocks", "input": "position, position", "output": "", "text": "hex_ranthought.page.swap_blocks.pattern" }
   ]
 }

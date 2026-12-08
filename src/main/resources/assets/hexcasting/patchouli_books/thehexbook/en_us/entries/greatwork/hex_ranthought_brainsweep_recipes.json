@@ -17,11 +17,6 @@
     },
     {
       "type": "hexcasting:brainsweep",
-      "recipe": "hex_ranthought:brainsweep/quenched_allay",
-      "text": "hex_ranthought.page.brainsweep_recipes.quenched_allay"
-    },
-    {
-      "type": "hexcasting:brainsweep",
       "recipe": "hex_ranthought:brainsweep/crying_obsidian",
       "text": "hex_ranthought.page.brainsweep_recipes.crying_obsidian"
     },

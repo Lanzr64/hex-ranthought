@@ -1,5 +1,10 @@
 {
   "type": "hex_ranthought:tamed_wolf_brainsweep",
+  "conditions": [
+    {
+      "type": "forge:false"
+    }
+  ],
   "blockIn": {
     "type": "block",
     "block": "minecraft:budding_amethyst"

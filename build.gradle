@@ -93,6 +93,10 @@ minecraft {
         client {
             // Comma-separated list of namespaces to load gametests from. Empty = all namespaces.
             property 'forge.enabledGameTestNamespaces', mod_id
+            if (project.hasProperty('bladePreviewCapture')) {
+                args '--quickPlaySingleplayer', 'spatial_blade_preview'
+                property 'hex_ranthought.bladePreviewCapture', 'true'
+            }
         }
 
         server {

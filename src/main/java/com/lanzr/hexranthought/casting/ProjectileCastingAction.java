@@ -35,8 +35,6 @@ import java.util.List;
 
 /** Launches one inventory item from a position with the supplied initial velocity. */
 public final class ProjectileCastingAction implements SpellAction {
-    private static final long COST = MediaConstants.DUST_UNIT / 8;
-
     @Override public int getArgc() { return 2; }
 
     @Override public boolean hasCastingSound(CastingEnvironment env) {
@@ -58,16 +56,20 @@ public final class ProjectileCastingAction implements SpellAction {
     @Override public Result execute(List<? extends Iota> args, CastingEnvironment env) {
         Vec3 start = OperatorUtils.getVec3(args, 0, getArgc());
         Vec3 velocity = OperatorUtils.getVec3(args, 1, getArgc());
+        double speedSquared = velocity.lengthSqr();
         if (!finite(start))
             throw MishapInvalidIota.ofType(args.get(0), 0, "finite vector");
-        if (!finite(velocity) || velocity.lengthSqr() == 0 || !Double.isFinite(velocity.lengthSqr()))
+        if (!finite(velocity) || speedSquared == 0 || !Double.isFinite(speedSquared))
             throw MishapInvalidIota.ofType(args.get(1), 1, "non-zero finite vector");
+        double mediaCost = speedSquared * MediaConstants.DUST_UNIT;
+        if (!Double.isFinite(mediaCost) || mediaCost >= 0x1.0p63)
+            throw MishapInvalidIota.ofType(args.get(1), 1, "velocity with a finite media cost");
         env.assertVecInWorld(start);
         env.assertVecInRange(start);
         if (env.queryForMatchingStack(stack -> !stack.isEmpty()) == null)
             throw MishapBadOffhandItem.of(ItemStack.EMPTY, "projectile");
 
-        return new Result(new LaunchSpell(start, velocity), COST,
+        return new Result(new LaunchSpell(start, velocity), Math.max(1L, (long) Math.ceil(mediaCost)),
                 List.of(ParticleSpray.cloud(start, 1, 10)), 0);
     }
 
