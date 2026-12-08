@@ -180,7 +180,7 @@ public final class KatanaClient {
         if (withdrawal == 1) return hand;
         PoseStack blade = new PoseStack();
         applyPose(blade, belt);
-        blade.translate(0, -0.94F * smooth(Math.min(withdrawal / clearance, 1)), 0);
+        blade.translate(0, -1.15F * smooth(Math.min(withdrawal / clearance, 1)), 0);
         if (withdrawal <= clearance) return blade;
 
         float amount = smooth((withdrawal - clearance) / (1 - clearance));
