@@ -1,0 +1,13 @@
+{
+  "name": "item.hex_ranthought.katana",
+  "category": "hexcasting:items",
+  "icon": "hex_ranthought:katana",
+  "read_by_default": true,
+  "pages": [
+    {
+      "type": "patchouli:spotlight",
+      "item": "hex_ranthought:katana",
+      "text": "hex_ranthought.page.katana"
+    }
+  ]
+}

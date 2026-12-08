@@ -1,6 +1,9 @@
 {
   "block.hex_ranthought.amethyst_generator": "Amethyst Generator",
   "item.hex_ranthought.echo_artifact": "Echo Artifact",
+  "item.hex_ranthought.katana": "Katana",
+  "key.hex_ranthought.katana": "Draw / Sheathe Katana",
+  "hex_ranthought.page.katana": "While holding the katana in your main hand, press Draw / Sheathe Katana (R by default) to draw or put away the blade. With the blade drawn, press Attack to slash. Wait for the current action to finish before starting another.",
   "hexcasting.action.hex_ranthought:echo_compass": "Echo Compass' Purification",
   "hexcasting.action.hex_ranthought:echo_sighting": "Echo Alidade's Purification",
   "hexcasting.spell.hex_ranthought:echo_compass": "Echo Compass' Purification",

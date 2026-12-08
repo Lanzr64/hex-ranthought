@@ -17,7 +17,9 @@ import com.lanzr.hexranthought.casting.SpatialBladeAction;
 import com.lanzr.hexranthought.casting.ProjectileCastingAction;
 import com.lanzr.hexranthought.entities.LightningRodArrow;
 import com.lanzr.hexranthought.items.EchoArtifactItem;
+import com.lanzr.hexranthought.items.KatanaItem;
 import com.lanzr.hexranthought.network.ArcNetwork;
+import com.lanzr.hexranthought.network.KatanaNetwork;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.sounds.SoundEvent;
@@ -60,6 +62,7 @@ public final class HexRanthought {
             () -> new BlockItem(AMETHYST_GENERATOR.get(), new Item.Properties()));
     public static final RegistryObject<EchoArtifactItem> ECHO_ARTIFACT = ITEMS.register("echo_artifact",
             () -> new EchoArtifactItem(new Item.Properties().stacksTo(1).rarity(Rarity.RARE)));
+    public static final RegistryObject<KatanaItem> KATANA = ITEMS.register("katana", KatanaItem::new);
     public static final RegistryObject<BlockEntityType<AmethystGeneratorBlockEntity>> AMETHYST_GENERATOR_BLOCK_ENTITY =
             BLOCK_ENTITIES.register("amethyst_generator", () -> BlockEntityType.Builder.of(
                     AmethystGeneratorBlockEntity::new, AMETHYST_GENERATOR.get()).build(null));
@@ -77,6 +80,7 @@ public final class HexRanthought {
                     .displayItems((params, out) -> {
                         out.accept(AMETHYST_GENERATOR_ITEM.get());
                         out.accept(ECHO_ARTIFACT.get());
+                        out.accept(KATANA.get());
                     }).build());
 
     public HexRanthought() {
@@ -90,6 +94,7 @@ public final class HexRanthought {
         TABS.register(bus);
         bus.addListener(this::registerActions);
         ArcNetwork.init();
+        KatanaNetwork.init();
     }
 
     private void registerActions(RegisterEvent event) {

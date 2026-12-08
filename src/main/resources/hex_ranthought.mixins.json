@@ -11,5 +11,9 @@
     "PackagedHexCastMixin",
     "MakePackagedSpellMixin"
   ],
+  "client": [
+    "ItemInHandKatanaMixin",
+    "PlayerModelKatanaMixin"
+  ],
   "injectors": { "defaultRequire": 1 }
 }
